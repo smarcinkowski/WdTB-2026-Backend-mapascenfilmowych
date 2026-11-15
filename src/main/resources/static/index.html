@@ -67,6 +67,11 @@
       <li><b>LAB 02:</b> encje i tabele <code>movie</code> (gatunek jako enum), <code>filming_location</code>
         (współrzędne jako klasa wbudowana <code>Coordinates</code>), <code>scene</code> i <code>actor</code>
         z danymi startowymi w <code>data.sql</code></li>
+      <li><b>LAB 03:</b> relacje: scena należy do filmu i lokalizacji (<code>@ManyToOne</code>, po drugiej stronie
+        <code>@OneToMany</code>), obsada sceny <code>scene_actor</code> (wiele-do-wielu aktor ↔ scena z postacią i rolą),
+        profil podróżnika <code>traveler</code> połączony z kontem (<code>@OneToOne</code>) i ulubionym filmem,
+        wszystkie relacje <code>LAZY</code>, repozytorium <code>SceneRepository</code> (sceny filmu, miasta i aktora),
+        schemat bazy w <code>SCHEMAT.md</code></li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>

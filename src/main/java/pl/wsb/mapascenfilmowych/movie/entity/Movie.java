@@ -7,9 +7,12 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
+import pl.wsb.mapascenfilmowych.scene.entity.Scene;
 
-/** Film, którego sceny pokazujemy na mapie. */
 @Entity
 @Table(name = "movie")
 public class Movie {
@@ -34,8 +37,10 @@ public class Movie {
     @Column(name = "genre", nullable = false, length = 20)
     private MovieGenre genre;
 
-    protected Movie() {
-    }
+    @OneToMany(mappedBy = "movie")
+    private List<Scene> scenes = new ArrayList<>();
+
+    protected Movie() {}
 
     public Movie(String title, String originalTitle, Integer releaseYear, String director, MovieGenre genre) {
         this.title = title;
@@ -67,5 +72,9 @@ public class Movie {
 
     public MovieGenre getGenre() {
         return genre;
+    }
+
+    public List<Scene> getScenes() {
+        return scenes;
     }
 }

@@ -8,9 +8,12 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
+import pl.wsb.mapascenfilmowych.scene.entity.Scene;
 
-/** Miejsce, w którym kręcono sceny filmowe, z położeniem na mapie. */
 @Entity
 @Table(name = "filming_location")
 public class FilmingLocation {
@@ -36,16 +39,25 @@ public class FilmingLocation {
     private LocationType type;
 
     @Column(name = "public_access", nullable = false)
-    private Boolean publicAccess;            // czy miejsce można zwiedzać
+    private Boolean publicAccess;
 
     @Embedded
     private Coordinates coordinates;
 
-    protected FilmingLocation() {
-    }
+    @OneToMany(mappedBy = "filmingLocation")
+    private List<Scene> scenes = new ArrayList<>();
 
-    public FilmingLocation(String name, String description, String city, String country,
-                           LocationType type, Boolean publicAccess, Coordinates coordinates) {
+    protected FilmingLocation() {}
+
+    public FilmingLocation(
+        String name,
+        String description,
+        String city,
+        String country,
+        LocationType type,
+        Boolean publicAccess,
+        Coordinates coordinates
+    ) {
         this.name = name;
         this.description = description;
         this.city = city;
@@ -85,5 +97,9 @@ public class FilmingLocation {
 
     public Coordinates getCoordinates() {
         return coordinates;
+    }
+
+    public List<Scene> getScenes() {
+        return scenes;
     }
 }

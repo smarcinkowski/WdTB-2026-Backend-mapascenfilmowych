@@ -5,14 +5,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import pl.wsb.mapascenfilmowych.scene.entity.SceneActor;
 
-/**
- * Aktor. Powiązania z filmami i scenami, po których wyszukamy sceny z danym aktorem,
- * dojdą na kolejnych zajęciach.
- */
 @Entity
 @Table(name = "actor")
 public class Actor {
@@ -33,8 +32,10 @@ public class Actor {
     @Column(name = "nationality", length = 60)
     private String nationality;
 
-    protected Actor() {
-    }
+    @OneToMany(mappedBy = "actor")
+    private List<SceneActor> appearances = new ArrayList<>();
+
+    protected Actor() {}
 
     public Actor(String firstName, String lastName, LocalDate birthDate, String nationality) {
         this.firstName = firstName;
@@ -61,5 +62,9 @@ public class Actor {
 
     public String getNationality() {
         return nationality;
+    }
+
+    public List<SceneActor> getAppearances() {
+        return appearances;
     }
 }
