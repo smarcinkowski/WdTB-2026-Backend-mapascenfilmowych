@@ -73,6 +73,11 @@
         wszystkie relacje <code>LAZY</code>, repozytorium <code>SceneRepository</code> (sceny filmu, miasta i aktora),
         schemat bazy w <code>SCHEMAT.md</code></li>
       <li><b>LAB 04:</b> repozytoria filmów, lokalizacji, podróżników i scen oraz zapytania o ulubione filmy, miejsca zdjęć i zestawienie scen według kraju.</li>
+      <li><b>LAB 05:</b> REST API scen: serwis <code>SceneService</code> i kontroler <code>SceneController</code>
+        (<code>/api/scenes</code>) z odpowiedziami w DTO; lista i jedna scena (<code>GET</code>), dodawanie sceny
+        (<code>POST</code> z walidacją <code>@Valid</code>, odpowiedź 201), raport P3 z liczbą i czasem scen według kraju
+        (<code>GET /api/scenes/report/countries</code>), wspólna obsługa błędów <code>ApiErrors</code>
+        (404 jako <code>ProblemDetail</code> dla brakującej sceny, filmu i lokalizacji).</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
