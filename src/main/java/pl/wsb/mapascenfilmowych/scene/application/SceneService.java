@@ -7,6 +7,7 @@ import pl.wsb.mapascenfilmowych.location.entity.FilmingLocation;
 import pl.wsb.mapascenfilmowych.location.repository.FilmingLocationRepository;
 import pl.wsb.mapascenfilmowych.movie.entity.Movie;
 import pl.wsb.mapascenfilmowych.movie.repository.MovieRepository;
+import pl.wsb.mapascenfilmowych.scene.dto.CountrySceneReportDTO;
 import pl.wsb.mapascenfilmowych.scene.dto.NewSceneRequestDTO;
 import pl.wsb.mapascenfilmowych.scene.dto.SceneResponseDTO;
 import pl.wsb.mapascenfilmowych.scene.entity.Scene;
@@ -26,14 +27,26 @@ public class SceneService {
         this.locations = locations;
     }
 
-    // lista wszystkich scen
+    // lista wszystkich scen; encje z bazy -> DTO, poza serwis wychodzą tylko DTO
     public List<SceneResponseDTO> all() {
         return scenes.findAll().stream()
             .map(SceneResponseDTO::from)
             .toList();
     }
 
-    // dodanie sceny
+    public SceneResponseDTO byId(Long id) {
+        return scenes.findById(id)
+            .map(SceneResponseDTO::from)
+            .orElseThrow(() -> new SceneNotFoundException(id));
+    }
+
+    public List<CountrySceneReportDTO> countryReport() {
+        return scenes.summarizeByCountry().stream()
+            .map(CountrySceneReportDTO::from)
+            .toList();
+    }
+
+    // dodanie sceny: DTO żądania -> encja -> zapis -> DTO odpowiedzi
     @Transactional
     public SceneResponseDTO create(NewSceneRequestDTO request) {
         Movie movie = movies.findById(request.getMovieId())

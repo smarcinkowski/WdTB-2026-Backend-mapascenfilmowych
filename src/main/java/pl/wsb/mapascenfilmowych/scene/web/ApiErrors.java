@@ -6,10 +6,19 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import pl.wsb.mapascenfilmowych.scene.application.LocationNotFoundException;
 import pl.wsb.mapascenfilmowych.scene.application.MovieNotFoundException;
+import pl.wsb.mapascenfilmowych.scene.application.SceneNotFoundException;
 
 // wspólna obsługa błędów wszystkich kontrolerów: wyjątek z serwisu -> ProblemDetail
 @RestControllerAdvice
 public class ApiErrors {
+
+    // GET /api/scenes/{id}: nie ma sceny o podanym id
+    @ExceptionHandler(SceneNotFoundException.class)
+    public ProblemDetail sceneNotFound(SceneNotFoundException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+        problem.setTitle("Nie znaleziono sceny");
+        return problem;
+    }
 
     // POST /api/scenes: nie ma filmu o podanym movieId
     @ExceptionHandler(MovieNotFoundException.class)
