@@ -10,4 +10,6 @@ target/
 *.pptx
 *.xlsx
 
-./output/
+/output/
+
+/lab05.*
